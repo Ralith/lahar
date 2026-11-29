@@ -98,6 +98,9 @@ pub unsafe fn destroy_dynamic(device: &Device, ty: vk::ObjectType, handle: u64) 
             vk::ObjectType::FRAMEBUFFER => {
                 device.destroy_framebuffer(vk::Framebuffer::from_raw(handle), None)
             }
+            vk::ObjectType::DESCRIPTOR_POOL => {
+                device.destroy_descriptor_pool(vk::DescriptorPool::from_raw(handle), None)
+            }
             _ => unimplemented!("cannot destroy {:?} handles", ty),
         }
     }
