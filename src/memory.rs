@@ -3,8 +3,7 @@
 use std::mem::{self, MaybeUninit};
 use std::ptr::{self, NonNull};
 
-use ash::prelude::VkResult as Result;
-use ash::{Device, vk};
+use lye::{Device, TaggedStructure, VkResult as Result, vk};
 
 use crate::{StagingRing, VisitHandles};
 
@@ -316,7 +315,7 @@ impl DedicatedBuffer {
                     &vk::MemoryAllocateInfo::default()
                         .allocation_size(reqs.size)
                         .memory_type_index(memory_ty)
-                        .push_next(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(handle)),
+                        .push(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(handle)),
                     None,
                 )
                 .unwrap();
@@ -377,7 +376,7 @@ impl DedicatedImage {
                     &vk::MemoryAllocateInfo::default()
                         .allocation_size(reqs.size)
                         .memory_type_index(memory_ty)
-                        .push_next(&mut vk::MemoryDedicatedAllocateInfo::default().image(handle)),
+                        .push(&mut vk::MemoryDedicatedAllocateInfo::default().image(handle)),
                     None,
                 )
                 .unwrap();
@@ -436,7 +435,7 @@ pub unsafe fn alloc_bind(
                 &vk::MemoryAllocateInfo::default()
                     .allocation_size(total.size)
                     .memory_type_index(ty)
-                    .push_next(&mut resources[0].memory_dedicated_allocate_info()),
+                    .push(&mut resources[0].memory_dedicated_allocate_info()),
                 None,
             )
         } else {

@@ -9,7 +9,7 @@ repository = "https://github.com/Ralith/lahar"
 readme = "README.md"
 
 [dependencies]
-ash = { version = "0.38", default-features = false }
+lye = { version = "0.1", default-features = false }
 
 [dev-dependencies]
-ash = { version = "0.38", default-features = false, features = ["linked"] }
+lye = { version = "0.1", default-features = false, features = ["linked", "debug"] }

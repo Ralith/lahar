@@ -1,10 +1,10 @@
-use ash::vk;
+use lye::{TaggedStructure, vk};
 
 use lahar::{DedicatedMapping, ParallelQueue};
 
 struct Fixture {
-    instance: ash::Instance,
-    device: ash::Device,
+    instance: lye::Instance,
+    device: lye::Device,
     props: vk::PhysicalDeviceMemoryProperties,
     pq: ParallelQueue,
 }
@@ -12,7 +12,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         unsafe {
-            let entry = ash::Entry::linked();
+            let entry = lye::Entry::linked();
             let app_info =
                 vk::ApplicationInfo::default().api_version(vk::make_api_version(0, 1, 2, 0));
             let instance = entry
@@ -53,7 +53,7 @@ impl Fixture {
                         .queue_create_infos(&[vk::DeviceQueueCreateInfo::default()
                             .queue_family_index(queue_family_index)
                             .queue_priorities(&[1.0])])
-                        .push_next(
+                        .push(
                             &mut vk::PhysicalDeviceVulkan12Features::default()
                                 .timeline_semaphore(true),
                         ),

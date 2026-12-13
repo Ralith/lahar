@@ -1,10 +1,10 @@
-use ash::vk;
+use lye::vk;
 
 use lahar::{DedicatedMapping, GrowableRing};
 
 struct Fixture {
-    instance: ash::Instance,
-    device: ash::Device,
+    instance: lye::Instance,
+    device: lye::Device,
     props: vk::PhysicalDeviceMemoryProperties,
     queue: vk::Queue,
     queue_family_index: u32,
@@ -13,7 +13,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         unsafe {
-            let entry = ash::Entry::linked();
+            let entry = lye::Entry::linked();
             let app_info =
                 vk::ApplicationInfo::default().api_version(vk::make_api_version(0, 1, 2, 0));
             let instance = entry

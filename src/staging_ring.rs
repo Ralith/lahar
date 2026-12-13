@@ -1,7 +1,7 @@
-use std::{mem, ptr::NonNull};
+use std::{fmt, mem, ptr::NonNull};
 
 use crate::{Graveyard, RingState};
-use ash::{Device, vk};
+use lye::{Device, Handle, TaggedStructure, vk};
 
 /// A self-growing circular allocator for memory used for a single frame
 pub struct StagingRing {
@@ -196,7 +196,7 @@ impl BackingMem {
                     &vk::MemoryAllocateInfo::default()
                         .allocation_size(reqs.size)
                         .memory_type_index(memory_ty)
-                        .push_next(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(buffer)),
+                        .push(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(buffer)),
                     None,
                 )
                 .unwrap();
@@ -221,8 +221,17 @@ impl BackingMem {
     }
 }
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Copy, Clone)]
 pub struct Alloc {
     pub buffer: vk::Buffer,
     pub offset: vk::DeviceSize,
+}
+
+impl fmt::Debug for Alloc {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Alloc")
+            .field("buffer", &format_args!("0x{:x}", self.buffer.as_raw()))
+            .field("offset", &self.offset)
+            .finish()
+    }
 }

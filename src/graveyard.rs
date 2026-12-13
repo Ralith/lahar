@@ -1,4 +1,4 @@
-use ash::{Device, vk, vk::Handle};
+use lye::{Device, vk, vk::Handle};
 
 use crate::{HandleVisitor, VisitHandles};
 

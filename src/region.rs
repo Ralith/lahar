@@ -1,4 +1,6 @@
-use ash::{Device, vk};
+use std::fmt;
+
+use lye::{Device, Handle, TaggedStructure, vk};
 
 use crate::memory::find_memory_type;
 
@@ -86,7 +88,7 @@ impl BufferRegion {
                     &vk::MemoryAllocateInfo::default()
                         .allocation_size(reqs.size)
                         .memory_type_index(self.inner.memory_type_index)
-                        .push_next(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(handle)),
+                        .push(&mut vk::MemoryDedicatedAllocateInfo::default().buffer(handle)),
                     None,
                 )
                 .unwrap();
@@ -105,10 +107,19 @@ impl BufferRegion {
     }
 }
 
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq)]
 pub struct BufferRegionAlloc {
     pub buffer: vk::Buffer,
     pub offset: vk::DeviceSize,
+}
+
+impl fmt::Debug for BufferRegionAlloc {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("BufferRegionAlloc")
+            .field("buffer", &format_args!("0x{:x}", self.buffer.as_raw()))
+            .field("offset", &self.offset)
+            .finish()
+    }
 }
 
 /// Simple region allocator for color images
@@ -135,7 +146,7 @@ impl ImageRegion {
                         })
                         .mip_levels(1)
                         .array_layers(1)
-                        .samples(vk::SampleCountFlags::TYPE_1)
+                        .samples(vk::SampleCountFlagBits::TYPE_1)
                         .usage(vk::ImageUsageFlags::SAMPLED), // Aside from transient-ness, memory requirements are the same for any usage
                     None,
                 )

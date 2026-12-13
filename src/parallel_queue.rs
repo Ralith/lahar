@@ -10,7 +10,7 @@ use std::{
     },
 };
 
-use ash::{Device, ext, vk};
+use lye::{Device, TaggedStructure, ext, vk};
 
 pub struct ParallelQueue {
     shared: Arc<Shared>,
@@ -42,7 +42,7 @@ impl ParallelQueue {
             let (send, recv) = mpsc::channel();
             let semaphore = device
                 .create_semaphore(
-                    &vk::SemaphoreCreateInfo::default().push_next(
+                    &vk::SemaphoreCreateInfo::default().push(
                         &mut vk::SemaphoreTypeCreateInfo::default()
                             .semaphore_type(vk::SemaphoreType::TIMELINE),
                     ),
@@ -122,7 +122,7 @@ impl ParallelQueue {
                     &[vk::SubmitInfo::default()
                         .command_buffers(&cmds)
                         .signal_semaphores(&[self.shared.semaphore])
-                        .push_next(
+                        .push(
                             &mut vk::TimelineSemaphoreSubmitInfo::default()
                                 .signal_semaphore_values(&[self.last_submitted]),
                         )],

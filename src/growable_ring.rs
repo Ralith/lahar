@@ -1,7 +1,7 @@
 use std::{collections::VecDeque, mem, ptr::NonNull, sync::Mutex};
 
 use crate::{DedicatedBuffer, TimelineRing};
-use ash::{Device, vk};
+use lye::{Device, vk};
 
 /// A circular memory allocator
 pub struct GrowableRing {
@@ -14,7 +14,7 @@ impl GrowableRing {
     pub fn new(
         device: &Device,
         memory_properties: vk::PhysicalDeviceMemoryProperties,
-        debug_utils: Option<&ash::ext::debug_utils::Device>,
+        debug_utils: Option<&lye::ext::debug_utils::Device>,
         capacity: usize,
     ) -> Self {
         Self {
@@ -42,7 +42,7 @@ impl GrowableRing {
     pub fn alloc<T>(
         &self,
         device: &Device,
-        debug_utils: Option<&ash::ext::debug_utils::Device>,
+        debug_utils: Option<&lye::ext::debug_utils::Device>,
         count: usize,
         align: usize,
         free_at: u64,
@@ -106,7 +106,7 @@ impl State {
     fn new(
         device: &Device,
         memory_properties: &vk::PhysicalDeviceMemoryProperties,
-        debug_utils: Option<&ash::ext::debug_utils::Device>,
+        debug_utils: Option<&lye::ext::debug_utils::Device>,
         capacity: usize,
     ) -> Self {
         let alloc = TimelineRing::new(capacity);
